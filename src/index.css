@@ -1,0 +1,1011 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  background-color: #0b0f19;
+  color: #f8fafc;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Fundo minimalista com brilho sutil */
+.nexus-desktop {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(56, 189, 248, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 78% 35%, rgba(168, 85, 247, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 55% 82%, rgba(34, 197, 94, 0.14) 0%, transparent 45%),
+    linear-gradient(160deg, #090d16 0%, #050811 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Barra superior estilo Apple */
+.topbar {
+  height: 32px;
+  padding: 0 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 50;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-title {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+}
+
+.topbar-menu {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Área central onde as janelas vão aparecer */
+.desktop-workspace {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.desktop-watermark {
+  text-align: center;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.desktop-watermark h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 8px;
+}
+
+.desktop-watermark p {
+  font-size: 0.9rem;
+  letter-spacing: 4px;
+  margin-top: 4px;
+}
+
+/* Dock inferior flutuante */
+.dock-container {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 18px;
+  z-index: 50;
+}
+
+.dock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 24px;
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+.dock-item {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.dock-item:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.1) 100%);
+}
+
+.dock-item:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+/* Janelas do NEXUS */
+.nexus-window {
+  position: absolute;
+  width: 520px;
+  min-height: 320px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 20px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.42);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.window-header {
+  height: 38px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: grab;
+}
+
+.window-header:active {
+  cursor: grabbing;
+}
+
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.win-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+}
+
+.win-close {
+  background: #ff5f56;
+}
+
+.win-minimize {
+  background: #ffbd2e;
+}
+
+.win-maximize {
+  background: #27c93f;
+}
+
+.window-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.window-body {
+  flex: 1;
+  padding: 18px;
+  color: #e2e8f0;
+  font-size: 14px;
+  user-select: text;
+}
+/* Terminal App */
+.terminal-container {
+  display: flex;
+  flex-direction: column;
+  height: 240px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+}
+
+.terminal-history {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 6px;
+}
+
+.terminal-line.system {
+  color: #38bdf8;
+}
+
+.terminal-line.user {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.terminal-line.output {
+  color: #4ade80;
+}
+
+.terminal-line.error {
+  color: #f87171;
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.terminal-prompt {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+}
+/* Music Player App */
+.music-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.music-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.music-cover {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(168, 85, 247, 0.35));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.music-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.music-artist {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.music-visualizer {
+  height: 75px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.music-bar {
+  flex: 1;
+  background: linear-gradient(180deg, #38bdf8, #a855f7);
+  border-radius: 4px;
+  transition: height 0.16s ease, opacity 0.2s ease;
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.music-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.music-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: scale(1.08);
+}
+
+.music-play {
+  width: 46px;
+  height: 46px;
+  background: rgba(56, 189, 248, 0.35);
+}
+
+.music-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+/* Explorer App */
+.explorer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 245px;
+}
+
+.explorer-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.explorer-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.explorer-back-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.explorer-path {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.explorer-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.explorer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.explorer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f8fafc;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.explorer-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.explorer-item.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.explorer-icon-folder {
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.explorer-icon-file {
+  color: #c084fc;
+  flex-shrink: 0;
+}
+
+.explorer-preview {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+}
+
+.explorer-preview-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.explorer-preview-meta {
+  font-size: 11px;
+  color: #38bdf8;
+}
+
+.explorer-preview-text {
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 4px;
+}
+
+.explorer-preview-empty {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin: auto 0;
+  text-align: center;
+}
+/* System Monitor App */
+.monitor-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.monitor-top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  font-size: 12px;
+  color: #e0f2fe;
+}
+
+.monitor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.monitor-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.monitor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.monitor-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #f8fafc;
+}
+
+.monitor-icon-cpu {
+  color: #38bdf8;
+}
+
+.monitor-icon-mem {
+  color: #c084fc;
+}
+
+.monitor-icon-gpu {
+  color: #4ade80;
+}
+
+.monitor-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.monitor-track {
+  height: 8px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.monitor-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.monitor-fill.cpu {
+  background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+}
+
+.monitor-fill.mem {
+  background: linear-gradient(90deg, #c084fc, #a855f7);
+}
+
+.monitor-fill.gpu {
+  background: linear-gradient(90deg, #4ade80, #22c55e);
+}
+/* Temas do Desktop */
+.nexus-desktop.theme-ocean {
+  background:
+    radial-gradient(circle at 22% 28%, rgba(56, 189, 248, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 78% 35%, rgba(168, 85, 247, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 55% 82%, rgba(34, 197, 94, 0.14) 0%, transparent 45%),
+    linear-gradient(160deg, #090d16 0%, #050811 100%);
+}
+
+.nexus-desktop.theme-aurora {
+  background:
+    radial-gradient(circle at 25% 25%, rgba(192, 132, 252, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 80% 40%, rgba(236, 72, 153, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.16) 0%, transparent 45%),
+    linear-gradient(160deg, #0d0818 0%, #06040c 100%);
+}
+
+.nexus-desktop.theme-emerald {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(52, 211, 153, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 78% 35%, rgba(20, 184, 166, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+    linear-gradient(160deg, #071412 0%, #040b0a 100%);
+}
+
+/* Settings App */
+.settings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings-section {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.settings-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #f8fafc;
+}
+
+.settings-icon {
+  color: #38bdf8;
+}
+
+.settings-themes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.settings-theme-btn {
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.settings-theme-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.settings-theme-btn.active {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.settings-toggle {
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s ease;
+}
+
+.settings-toggle.on {
+  background: rgba(56, 189, 248, 0.65);
+  justify-content: flex-end;
+}
+
+.settings-toggle-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.settings-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.settings-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.settings-reset-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+/* Notes App */
+.notes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 245px;
+}
+
+.notes-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.notes-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.notes-icon {
+  color: #facc15;
+}
+
+.notes-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notes-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #4ade80;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.notes-status.visible {
+  opacity: 1;
+}
+
+.notes-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+}
+
+.notes-clear-btn:hover {
+  background: rgba(248, 113, 113, 0.22);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+.notes-textarea {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.22);
+  padding: 12px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  outline: none;
+}
+
+.notes-textarea:focus {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+/* LockScreen estilo Mojave + Liquid Glass */
+.lockscreen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px 24px 42px;
+  color: #ffffff;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(9, 13, 22, 0.34),
+      rgba(9, 13, 22, 0.16) 45%,
+      rgba(9, 13, 22, 0.48)
+    ),
+    url('/mojave-bg.jpg') center / cover no-repeat;
+}
+
+.lockscreen-overlay:active {
+  cursor: grabbing;
+}
+
+.lockscreen-glass-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 14, 24, 0.24),
+    rgba(10, 14, 24, 0.12) 45%,
+    rgba(10, 14, 24, 0.38)
+  );
+}
+
+.lockscreen-top-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.lockscreen-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+}
+
+.lockscreen-clock-box {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: -24px;
+}
+
+.lockscreen-date {
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: capitalize;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  margin-bottom: 4px;
+}
+
+.lockscreen-time {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(72px, 14vw, 128px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.lockscreen-colon {
+  margin: 0 4px;
+  opacity: 0.9;
+}
+
+.lockscreen-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.lockscreen-swipe-hint {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+}
+
+.lockscreen-swipe-hint:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.lockscreen-arrow {
+  animation: nexusFloatUp 1.6s ease-in-out infinite;
+}
+
+@keyframes nexusFloatUp {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+/* Seletor de países e Landmark no LockScreen */
+.lockscreen-top-bar {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lockscreen-country-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  cursor: default;
+}
+
+.lockscreen-country-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.36);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lockscreen-country-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.lockscreen-country-btn.active {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.lockscreen-landmark-tag {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(15, 23, 42, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+}
