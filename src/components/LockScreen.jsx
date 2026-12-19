@@ -42,14 +42,18 @@ export function LockScreen({ onUnlock, selectedCountryId, onSelectCountry }) {
     <motion.section
       className="lockscreen-overlay"
 style={{
-        background: `
+        backgroundColor: '#090d16',
+        backgroundImage: `
           radial-gradient(circle at 26% 32%, ${activeCountry.skylineTint} 0%, transparent 46%),
           radial-gradient(circle at 76% 38%, ${activeCountry.accentTint} 0%, transparent 48%),
           linear-gradient(to bottom, rgba(9, 13, 22, 0.34), rgba(9, 13, 22, 0.16) 45%, rgba(9, 13, 22, 0.52)),
-          url('${activeCountry.image}') center / cover no-repeat,
+          url(${activeCountry.image}),
           ${activeCountry.bgGradient}
         `,
-      }} 
+        backgroundPosition: 'center',
+        backgroundSize: 'cover',
+        backgroundRepeat: 'no-repeat',
+      }}
       initial={{ y: 0, opacity: 1 }}
       animate={{ y: 0, opacity: 1 }}
       exit={{ y: '-100%', opacity: 0 }}

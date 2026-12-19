@@ -829,14 +829,10 @@ body {
   touch-action: none;
   cursor: grab;
   overflow: hidden;
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(9, 13, 22, 0.34),
-      rgba(9, 13, 22, 0.16) 45%,
-      rgba(9, 13, 22, 0.48)
-    ),
-    url('/mojave-bg.jpg') center / cover no-repeat;
+  background-color: #090d16;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .lockscreen-overlay:active {
